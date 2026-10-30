@@ -24,6 +24,7 @@ export default function AddItemScreen() {
   const [course, setCourse] = useState('');
   const [price, setPrice] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
 
   if (!context) {
     return null;
@@ -31,47 +32,60 @@ export default function AddItemScreen() {
 
   const { addMenuItem } = context;
 
-  const handleAddItem = () => {
-    if (
-      !dishName.trim() ||
-      !description.trim() ||
-      !course ||
-      !price.trim()
-    ) {
-      setErrorMessage('Please complete all fields before adding the dish.');
-      return;
-    }
+const handleAddItem = () => {
+  console.log('1. Function started');
 
-    const priceNumber = Number(price.trim());
+  console.log('2. Dish name:', dishName);
+  console.log('3. Description:', description);
+  console.log('4. Course:', course);
+  console.log('5. Price:', price);
 
-    if (!Number.isFinite(priceNumber) || priceNumber <= 0) {
-      setErrorMessage('Please enter a valid price greater than R0.');
-      return;
-    }
-
-    const newItem: MenuItem = {
-      id: Date.now().toString(),
-      name: dishName.trim(),
-      description: description.trim(),
-      course: course,
-      price: priceNumber.toFixed(2),
-    };
-
-    addMenuItem(newItem);
-
-    setErrorMessage('');
+  if (
+    !dishName.trim() ||
+    !description.trim() ||
+    !course ||
+    !price.trim()
+  ) {
+    console.log('6. Validation failed');
 
     Alert.alert(
-      'Success',
-      `${newItem.name} has been added to your menu.`,
-      [
-        {
-          text: 'OK',
-          onPress: () => router.replace('/menu'),
-        },
-      ]
+      'Missing Information',
+      'Please complete all fields.'
     );
+    return;
+  }
+
+  console.log('7. Validation passed');
+
+  const priceNumber = Number(price.trim());
+
+  if (!Number.isFinite(priceNumber) || priceNumber <= 0) {
+    console.log('8. Invalid price');
+    return;
+  }
+
+  console.log('9. Creating menu item');
+
+  const newItem: MenuItem = {
+    id: Date.now().toString(),
+    name: dishName.trim(),
+    description: description.trim(),
+    course,
+    price: priceNumber.toFixed(2),
   };
+
+  addMenuItem(newItem);
+
+console.log('10. Menu item added');
+
+setSuccessMessage(`${newItem.name} has been added successfully!`);
+
+setDishName('');
+setDescription('');
+setCourse('');
+setPrice('');
+setErrorMessage('');
+};
 
   return (
     <ScrollView
@@ -158,6 +172,11 @@ export default function AddItemScreen() {
         onPress={handleAddItem}
       >
         <Text style={styles.buttonText}>ADD MENU ITEM</Text>
+        {successMessage !== '' && (
+  <Text style={styles.successMessage}>
+    {successMessage}
+  </Text>
+)}
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -265,4 +284,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 10,
   },
+  successMessage: {
+  color: 'green',
+  fontSize: 16,
+  fontWeight: 'bold',
+  textAlign: 'center',
+  marginTop: 15,
+},
 });
