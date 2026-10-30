@@ -7,10 +7,13 @@ import {
   TouchableOpacity,
   View,
   Alert,
+  ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MenuContext } from './_layout';
 import type { MenuItem } from '../data/menuData';
+
+const courses = ['Starter', 'Main Course', 'Dessert'];
 
 export default function AddItemScreen() {
   const router = useRouter();
@@ -26,57 +29,71 @@ export default function AddItemScreen() {
     return null;
   }
 
-  const { menuItems, setMenuItems } = context;
-  Alert.alert('Test', 'The button is working!');
+  const { addMenuItem } = context;
 
-const handleAddItem = () => {
-  console.log('Add item pressed');
+  const handleAddItem = () => {
+    if (
+      !dishName.trim() ||
+      !description.trim() ||
+      !course ||
+      !price.trim()
+    ) {
+      setErrorMessage('Please complete all fields before adding the dish.');
+      return;
+    }
 
- if (
-  !dishName.trim() ||
-  !description.trim() ||
-  !course.trim() ||
-  !price.trim()
-) {
-  setErrorMessage('Please complete all fields before adding the dish.');
-  return;
-}
+    const priceNumber = Number(price.trim());
 
-const priceNumber = Number(price);
+    if (!Number.isFinite(priceNumber) || priceNumber <= 0) {
+      setErrorMessage('Please enter a valid price greater than R0.');
+      return;
+    }
 
-if (!Number.isFinite(priceNumber) || priceNumber <= 0) {
-  setErrorMessage('Please enter a valid price greater than R0.');
-  return;
-}
+    const newItem: MenuItem = {
+      id: Date.now().toString(),
+      name: dishName.trim(),
+      description: description.trim(),
+      course: course,
+      price: priceNumber.toFixed(2),
+    };
 
-setErrorMessage('');
+    addMenuItem(newItem);
 
-  const newItem: MenuItem = {
-    id: Date.now().toString(),
-    name: dishName.trim(),
-    description: description.trim(),
-    course: course.trim(),
-    price: priceNumber.toFixed(2),
+    setErrorMessage('');
+
+    Alert.alert(
+      'Success',
+      `${newItem.name} has been added to your menu.`,
+      [
+        {
+          text: 'OK',
+          onPress: () => router.replace('/menu'),
+        },
+      ]
+    );
   };
 
-   setMenuItems((currentItems) => [
-    ...currentItems,
-    newItem,
-  ]);
-
-  router.push('/menu');
-};
-
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.scrollView}
+      contentContainerStyle={styles.container}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={styles.title}>Add Menu Item</Text>
+
+      <Text style={styles.subtitle}>
+        Enter the details of your new dish below.
+      </Text>
 
       <Text style={styles.label}>Dish Name</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter dish name"
         value={dishName}
-        onChangeText={setDishName}
+        onChangeText={(value) => {
+          setDishName(value);
+          setErrorMessage('');
+        }}
       />
 
       <Text style={styles.label}>Description</Text>
@@ -84,63 +101,95 @@ setErrorMessage('');
         style={[styles.input, styles.descriptionInput]}
         placeholder="Enter dish description"
         value={description}
-        onChangeText={setDescription}
+        onChangeText={(value) => {
+          setDescription(value);
+          setErrorMessage('');
+        }}
         multiline
       />
 
-      <Text style={styles.label}>Course</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="e.g. Starter, Main, Dessert"
-        value={course}
-        onChangeText={setCourse}
-      />
+      <Text style={styles.label}>Select Course</Text>
+
+      <View style={styles.courseContainer}>
+        {courses.map((item) => (
+          <TouchableOpacity
+            key={item}
+            style={[
+              styles.courseButton,
+              course === item && styles.selectedCourse,
+            ]}
+            onPress={() => {
+              setCourse(item);
+              setErrorMessage('');
+            }}
+          >
+            <Text
+              style={[
+                styles.courseButtonText,
+                course === item && styles.selectedCourseText,
+              ]}
+            >
+              {item}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
 
       <Text style={styles.label}>Price (R)</Text>
       <TextInput
         style={styles.input}
         placeholder="Enter price"
         value={price}
-        onChangeText={setPrice}
+        onChangeText={(value) => {
+          setPrice(value);
+          setErrorMessage('');
+        }}
         keyboardType="decimal-pad"
       />
+
       {errorMessage ? (
-  <Text style={styles.errorText}>
-    {errorMessage}
-  </Text>
-) : null}
-
-    <TouchableOpacity
-  style={styles.button}
-  onPress={handleAddItem}
->
-
-  <Text style={styles.buttonText}>ADD MENU ITEM</Text>
-</TouchableOpacity>
+        <Text style={styles.errorText}>
+          {errorMessage}
+        </Text>
+      ) : null}
 
       <TouchableOpacity
-  style={styles.cancelButton}
-  onPress={() => {
-    router.replace('/');
-  }}
->
-  <Text style={styles.cancelText}>CANCEL</Text>
-</TouchableOpacity>
-    </View>
+        style={styles.button}
+        onPress={handleAddItem}
+      >
+        <Text style={styles.buttonText}>ADD MENU ITEM</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.cancelButton}
+        onPress={() => router.replace('/')}
+      >
+        <Text style={styles.cancelText}>CANCEL</Text>
+      </TouchableOpacity>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  scrollView: {
     flex: 1,
     backgroundColor: '#FFF8F0',
+  },
+  container: {
     padding: 25,
     paddingTop: 60,
+    paddingBottom: 40,
   },
   title: {
     fontSize: 30,
     fontWeight: 'bold',
     color: '#2F1B12',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 15,
+    color: '#6B5B53',
     textAlign: 'center',
     marginBottom: 30,
   },
@@ -163,6 +212,30 @@ const styles = StyleSheet.create({
   descriptionInput: {
     height: 90,
     textAlignVertical: 'top',
+  },
+  courseContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginBottom: 20,
+  },
+  courseButton: {
+    borderWidth: 1,
+    borderColor: '#8B4513',
+    borderRadius: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    backgroundColor: '#FFFFFF',
+  },
+  selectedCourse: {
+    backgroundColor: '#8B4513',
+  },
+  courseButtonText: {
+    color: '#8B4513',
+    fontWeight: 'bold',
+  },
+  selectedCourseText: {
+    color: '#FFFFFF',
   },
   button: {
     backgroundColor: '#8B4513',
@@ -187,9 +260,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   errorText: {
-  color: '#D32F2F',
-  fontSize: 14,
-  fontWeight: 'bold',
-  marginBottom: 10,
-},
+    color: '#D32F2F',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
 });
