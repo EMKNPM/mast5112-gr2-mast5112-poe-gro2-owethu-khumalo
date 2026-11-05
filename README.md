@@ -7,6 +7,45 @@ ChefMenuApp is a mobile application developed as part of the Mobile Application 
 The application is designed to help chefs manage restaurant menu items in one convenient location. It provides an organised interface where users can add, view, edit, delete, search and filter menu items.
 
 The application also includes a statistics dashboard that provides an overview of the restaurant menu, helping users monitor the number of dishes available, average menu prices and the distribution of dishes across different courses.
+2. Change Log
+
+This section documents the main improvements and changes made to ChefMenuApp during development.
+
+Version
+
+Changes and Improvements
+
+Version 1.0 – Initial Development
+
+Created the ChefMenuApp project using React Native, Expo and TypeScript. Established the basic application structure and navigation using Expo Router.
+
+Version 1.1 – Menu Management
+
+Implemented functionality for adding and displaying restaurant menu items. Added input fields for dish name, description, course and price.
+
+Version 1.2 – Input Validation
+
+Added validation to ensure required fields are completed and menu prices contain valid positive numerical values. Added feedback messages to inform users when items are added successfully.
+
+Version 1.3 – Edit and Delete Functionality
+
+Implemented functionality to edit existing menu items and delete unwanted dishes. Added a deletion confirmation option to help prevent accidental removal.
+
+Version 1.4 – Search and Filtering
+
+Added a search feature that allows users to find menu items by name. Implemented course filtering for Starters, Main Courses and Desserts, together with an option to clear filters.
+
+Version 1.5 – Statistics Dashboard
+
+Added a statistics dashboard displaying the total number of menu items, average menu price and the number of dishes in each course. Statistics update when menu data changes.
+
+Version 1.6 – Code Organisation
+
+Introduced a reusable StatCard.tsx component to display statistics consistently. Improved code organisation by separating screens, reusable components and data definitions.
+
+Version 1.7 – Documentation
+
+Updated the README documentation to explain the application's features, technologies, Expo Router navigation, project structure, testing and external references.
 
 ## 2. Project Objectives
 
