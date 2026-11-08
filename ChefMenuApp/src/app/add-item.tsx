@@ -48,11 +48,9 @@ const handleAddItem = () => {
   ) {
     console.log('6. Validation failed');
 
-    Alert.alert(
-      'Missing Information',
-      'Please complete all fields.'
-    );
-    return;
+    setErrorMessage('Please complete all fields.');
+setSuccessMessage('');
+return;
   }
 
   console.log('7. Validation passed');
@@ -60,9 +58,11 @@ const handleAddItem = () => {
   const priceNumber = Number(price.trim());
 
   if (!Number.isFinite(priceNumber) || priceNumber <= 0) {
-    console.log('8. Invalid price');
-    return;
-  }
+  console.log('8. Invalid price');
+  setErrorMessage('Please enter a valid price greater than zero.');
+  setSuccessMessage('');
+  return;
+}
 
   console.log('9. Creating menu item');
 
@@ -161,11 +161,7 @@ setErrorMessage('');
         keyboardType="decimal-pad"
       />
 
-      {errorMessage ? (
-        <Text style={styles.errorText}>
-          {errorMessage}
-        </Text>
-      ) : null}
+      
 
       <TouchableOpacity
         style={styles.button}
@@ -175,6 +171,11 @@ setErrorMessage('');
         {successMessage !== '' && (
   <Text style={styles.successMessage}>
     {successMessage}
+    {errorMessage ? (
+        <Text style={styles.errorText}>
+          {errorMessage}
+        </Text>
+      ) : null}
   </Text>
 )}
       </TouchableOpacity>
