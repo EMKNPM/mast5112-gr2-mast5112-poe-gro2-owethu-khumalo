@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-ChefMenuApp is a mobile application developed as part of the Mobile Application Scripting Practical Outcome Exercise (POE).
+
 
 The application is designed to help chefs manage restaurant menu items in one convenient location. It provides an organised interface where users can add, view, edit, delete, search and filter menu items.
 
@@ -267,21 +267,21 @@ Expo (n.d.) *Core concepts of file-based routing in Expo Router*. Available at: 
 
 Expo (n.d.) *Navigating between pages in Expo Router*. Available at: [https://docs.expo.dev/router/basics/navigation/](https://docs.expo.dev/router/basics/navigation/) (Accessed: 4 November 2026).
 
-Expo (n.d.) *Using URL parameters*. Available at: [https://docs.expo.dev/router/reference/url-parameters/](https://docs.expo.dev/router/reference/url-parameters/) (Accessed: 4 November 2026).
+Expo (n.d.) *Using URL parameters*. Available at: [https://docs.expo.dev/router/reference/url-parameters/](https://docs.expo.dev/router/reference/url-parameters/) (Accessed: 1 November 2026).
 
-Expo (n.d.) *Stack navigator*. Available at: [https://docs.expo.dev/router/advanced/stack/](https://docs.expo.dev/router/advanced/stack/) (Accessed: 4 November 2026).
+Expo (n.d.) *Stack navigator*. Available at: [https://docs.expo.dev/router/advanced/stack/](https://docs.expo.dev/router/advanced/stack/) (Accessed: 3 November 2026).
 
 React (n.d.) *useState*. Available at: [https://react.dev/reference/react/useState](https://react.dev/reference/react/useState) (Accessed: 4 November 2026).
 
-React (n.d.) *useContext*. Available at: [https://react.dev/reference/react/useContext](https://react.dev/reference/react/useContext) (Accessed: 4 November 2026).
+React (n.d.) *useContext*. Available at: [https://react.dev/reference/react/useContext](https://react.dev/reference/react/useContext) (Accessed: 6 November 2026).
 
-React Native (n.d.) *Core Components and Native Components*. Available at: [https://reactnative.dev/docs/intro-react-native-components](https://reactnative.dev/docs/intro-react-native-components) (Accessed: 4 November 2026).
+React Native (n.d.) *Core Components and Native Components*. Available at: [https://reactnative.dev/docs/intro-react-native-components](https://reactnative.dev/docs/intro-react-native-components) (Accessed: 6 November 2026).
 
 TypeScript (n.d.) *TypeScript Documentation*. Available at: [https://www.typescriptlang.org/docs/handbook/](https://www.typescriptlang.org/docs/handbook/) (Accessed: 4 November 2026).
 
-MDN Web Docs (n.d.) *Array.prototype.filter()*. Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) (Accessed: 4 November 2026).
+MDN Web Docs (n.d.) *Array.prototype.filter()*. Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) (Accessed: 7 November 2026).
 
-MDN Web Docs (n.d.) *Array.prototype.reduce()*. Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (Accessed: 4 November 2026).
+MDN Web Docs (n.d.) *Array.prototype.reduce()*. Available at: [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) (Accessed: 8 November 2026).
 
 ---
 
